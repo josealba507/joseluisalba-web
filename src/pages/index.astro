@@ -8,51 +8,103 @@ const tr = t('en');
 
 const posts = (await getCollection('blog', ({ id, data }) => id.startsWith('en/') && !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-  .slice(0, 6);
+  .slice(0, 3);
 ---
 
 <Base
-  lang="en"
-  altUrl="/es/"
-  title="José Luis Alba · Senior Data Engineer & Analytics Engineer"
-  description="Senior data engineer and analytics engineer in Panama. Since 2013: SAP BW across borders, a risk warehouse through a core migration, IFRS 9 in PySpark — now dbt + BigQuery in production. I write down the decisions I make while building."
+  title="José Luis Alba · Analytics Engineer & Senior Data Engineer"
+  description="Analytics engineer and senior data engineer in Panama (UTC-5). I run a production dbt + BigQuery warehouse with 59 models and 417 tests, and write down the decisions behind it. Open to remote roles with US teams."
 >
-  <section class="hero wrap">
-    <p class="eyebrow">Senior Data Engineer · Panama · UTC-5</p>
-
+  <section class="wrap hero">
+    <p class="label">Analytics Engineer · Senior Data Engineer · Panama, UTC-5</p>
     <h1>I build data pipelines that survive contact with <em>the operation</em>.</h1>
-
     <p class="hero__dek">
-      Since 2013, mostly in places where a wrong number has consequences: a retailer going regional,
-      and a bank replacing its core. Now I'm doing it on my own product too. This is where I write
-      down the decisions — the numbers behind them, what I traded away, and what broke anyway.
+      I've worked with data since 2013, mostly in places where a wrong number has consequences: banking,
+      multi-country retail, and a dairy farm whose warehouse I built and run in production.
     </p>
-
-    <p class="hero__avail">
-      Open to remote senior data engineering roles. Panama is UTC-5 — full overlap with US Eastern,
-      no visa required, no timezone theater.
-    </p>
-  </section>
-
-  <section class="stack wrap">
-    <div class="stack__row">
-      <span class="stack__label">Ingestion &amp; transformation</span>
-      <span class="stack__items">BigQuery · Analytics engineering (dbt) · Python · PySpark</span>
-    </div>
-    <div class="stack__row">
-      <span class="stack__label">Governance &amp; quality</span>
-      <span class="stack__items">DAMA/DMBOK · Lineage · Data contracts</span>
-    </div>
-    <div class="stack__row">
-      <span class="stack__label">Domain</span>
-      <span class="stack__items">Banking · Insurance · Regulatory reporting</span>
+    <div class="hero__actions">
+      <a href="/projects/ranchos-dw/" class="btn btn--primary">Read the RanchOS-DW case study</a>
+      <a href={routes.about('en')} class="btn btn--ghost">About me</a>
     </div>
   </section>
 
-  <section class="wrap latest">
+  <section class="wrap avail">
+    <span class="avail__dot" aria-hidden="true"></span>
+    <p>
+      Open to remote roles with US teams. Full overlap with US Eastern hours, no visa or relocation needed,
+      and I can start two weeks after signing.
+    </p>
+  </section>
+
+  <section class="wrap section featured">
+    <div class="featured__intro">
+      <h2 class="section-title">Selected project</h2>
+      <p>
+        RanchOS-DW is the analytics warehouse behind a livestock ERP in daily use. dbt and BigQuery, five
+        layers, five business domains, published as a case study.
+      </p>
+      <a href={routes.projects('en')} class="text-link">All projects</a>
+    </div>
+    <a href="/projects/ranchos-dw/" class="featured__card">
+      <p class="label">In production · dbt · BigQuery · GCP</p>
+      <h3>RanchOS-DW</h3>
+      <div class="stats">
+        <div><div class="stat__value">59</div><div class="stat__label">dbt models</div></div>
+        <div><div class="stat__value">417</div><div class="stat__label">data tests</div></div>
+        <div><div class="stat__value">13 min</div><div class="stat__label">nightly run, from 34</div></div>
+        <div><div class="stat__value">Jul 2026</div><div class="stat__label">in production since</div></div>
+      </div>
+    </a>
+  </section>
+
+  <section class="wrap section bring">
+    <div class="bring__intro">
+      <h2 class="section-title">What I bring</h2>
+      <p>
+        On the left, work you can open in a public repository today. On the right, work done in banking and
+        retail roles, where the code stays with the employer.
+      </p>
+    </div>
+    <div class="bring__cols">
+      <div>
+        <p class="label">Shown in a public repo</p>
+        <ul class="chips chips--shown">
+          <li>dbt</li><li>BigQuery</li><li>SQL</li><li>Python</li><li>Dimensional modeling</li>
+          <li>Data quality tests</li><li>CI/CD</li><li>GCP orchestration</li><li>MCP server</li>
+        </ul>
+      </div>
+      <div>
+        <p class="label label--muted">Professional experience</p>
+        <ul class="chips chips--experience">
+          <li>PySpark</li><li>SQL Server</li><li>Hadoop and Impala</li><li>Power BI</li><li>SAP BW</li>
+          <li>Regulatory reporting</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2 class="section-title">How I work</h2>
+    <div class="principles">
+      <div>
+        <h3>Grain before SQL</h3>
+        <p>Every model gets its grain written in one sentence before the first line of code.</p>
+      </div>
+      <div>
+        <h3>Tests that block, tests that warn</h3>
+        <p>353 checks stop a build; 64 only warn. Deciding which is which is the real work.</p>
+      </div>
+      <div>
+        <h3>One definition per metric</h3>
+        <p>Dashboards, reports and AI agents read the same governed layer, so they can't disagree.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
     <div class="latest__head">
-      <h2 class="latest__title">{tr('blog.latest')}</h2>
-      <a href={routes.blog('en')} class="latest__more">{tr('blog.all')}</a>
+      <h2 class="section-title">{tr('blog.latest')}</h2>
+      <a href={routes.blog('en')} class="text-link">{tr('blog.all')}</a>
     </div>
     <PostIndex posts={posts} lang="en" />
   </section>
@@ -60,117 +112,150 @@ const posts = (await getCollection('blog', ({ id, data }) => id.startsWith('en/'
 
 <style>
   .hero {
-    padding-block: clamp(4rem, 12vw, 8rem) clamp(3rem, 8vw, 5rem);
-  }
-
-  .eyebrow {
-    font-family: var(--mono);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    color: var(--orange);
-    margin: 0 0 28px;
+    padding-block: clamp(4rem, 10vw, 6rem) clamp(3rem, 6vw, 4.5rem);
   }
 
   h1 {
     font-family: var(--display);
-    font-weight: 700;
-    font-size: clamp(2.25rem, 5vw, 4rem);
-    line-height: 1.04;
-    letter-spacing: -0.025em;
-    margin: 0;
-    max-width: 19ch;
+    font-weight: 400;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin: 24px 0 0;
+    max-width: 18ch;
     text-wrap: balance;
   }
 
   h1 em {
     font-style: normal;
-    /* Único naranja del H1. Marca dónde está el argumento:
-       cualquiera construye pipelines, pocos los sostienen en operación. */
     color: var(--orange);
   }
 
   .hero__dek {
-    font-size: clamp(1.0625rem, 2vw, 1.3125rem);
-    line-height: 1.55;
+    font-size: clamp(1.0625rem, 2vw, 1.25rem);
+    line-height: 1.6;
     color: var(--ink-70);
-    max-width: 58ch;
+    max-width: 40em;
     margin: 2rem 0 0;
   }
 
-  .hero__avail {
-    font-family: var(--mono);
-    font-size: 0.8125rem;
-    line-height: 1.7;
-    color: var(--ink-70);
-    max-width: 52ch;
-    margin: 2rem 0 0;
-    padding-left: 0.9rem;
-    border-left: 2px solid var(--orange);
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 2.5rem;
   }
 
-  .stack {
-    border-top: 1px solid var(--ink);
-    border-bottom: 1px solid var(--ink);
-    padding-block: 4px;
-  }
-
-  .stack__row {
-    display: grid;
-    grid-template-columns: 220px 1fr;
-    gap: 8px 40px;
-    padding: 20px 0;
-  }
-
-  .stack__row + .stack__row {
+  .avail {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    padding-block: 32px;
     border-top: 1px solid var(--rule);
   }
 
-  .stack__label {
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink-40);
+  .avail p {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--ink-80);
   }
 
-  .stack__items {
-    font-family: var(--mono);
-    font-size: 14px;
+  .avail__dot {
+    flex: 0 0 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--orange);
+  }
+
+  .featured,
+  .bring {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px 56px;
+  }
+
+  .featured__intro,
+  .bring__intro {
+    flex: 1 1 300px;
+  }
+
+  .featured__intro p,
+  .bring__intro p {
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink-70);
+    margin: 16px 0 20px;
+  }
+
+  .featured__card {
+    flex: 2 1 520px;
+    display: block;
+    padding: 32px;
+    border: 1px solid var(--rule-strong);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+
+  .featured__card:hover {
     color: var(--ink);
+    border-color: var(--orange);
   }
 
-  .latest {
-    padding-block: clamp(3rem, 6vw, 4.5rem);
+  .featured__card h3 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 36px;
+    margin: 12px 0 24px;
+  }
+
+  .bring__cols {
+    flex: 2 1 560px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px;
+  }
+
+  .bring__cols .label {
+    font-size: 13px;
+    margin-bottom: 14px;
+  }
+
+  .label--muted {
+    color: var(--ink-55);
+  }
+
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 40px;
+    margin-top: 40px;
+  }
+
+  .principles > div {
+    border-top: 3px solid var(--orange);
+    padding-top: 20px;
+  }
+
+  .principles h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 10px;
+  }
+
+  .principles p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink-70);
+    margin: 0;
   }
 
   .latest__head {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    margin-bottom: 12px;
-  }
-
-  .latest__title {
-    font-family: var(--mono);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink);
-    margin: 0;
-  }
-
-  .latest__more {
-    font-family: var(--mono);
-    font-size: 13px;
-    color: var(--ink-55);
-  }
-
-  @media (max-width: 640px) {
-    .stack__row {
-      grid-template-columns: 1fr;
-      gap: 6px;
-    }
+    gap: 16px;
+    margin-bottom: 16px;
   }
 </style>

@@ -3,32 +3,26 @@ import '../styles/global.css';
 import { t, routes, type Lang } from '../i18n/ui';
 
 interface Props {
-  lang: Lang;
-  altUrl: string;
+  lang?: Lang;
   title: string;
   description: string;
-  activeNav?: 'blog' | 'about' | 'contact';
+  activeNav?: 'projects' | 'blog' | 'about' | 'contact';
 }
 
-const { lang, altUrl, title, description, activeNav } = Astro.props;
+const { lang = 'en', title, description, activeNav } = Astro.props;
 const tr = t(lang);
 
 const currentUrl = new URL(Astro.url.pathname, Astro.site);
-const otherUrl = new URL(altUrl, Astro.site);
-const enUrl = lang === 'en' ? currentUrl : otherUrl;
-const esUrl = lang === 'es' ? currentUrl : otherUrl;
 
 const year = new Date().getFullYear();
 
-// JSON-LD Person — un solo perfil, compartido por EN/ES (schema.org no
-// distingue idioma por defecto). jobTitle queda en inglés a propósito:
-// es el string que buscan ATS/recruiters, sin importar el idioma de la
-// página que lo sirve.
+// JSON-LD Person. jobTitle lists Analytics Engineer first, matching the
+// resume and the site's positioning.
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'José Luis Alba',
-  jobTitle: ['Senior Data Engineer', 'Analytics Engineer'],
+  jobTitle: ['Analytics Engineer', 'Senior Data Engineer'],
   url: 'https://joseluisalba.com',
   sameAs: ['https://github.com/josealba507', 'https://www.linkedin.com/in/joseluisalba/'],
   knowsAbout: [
@@ -84,29 +78,25 @@ const personSchema = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={currentUrl} />
-    <link rel="alternate" hreflang="en" href={enUrl} />
-    <link rel="alternate" hreflang="es" href={esUrl} />
-    <link rel="alternate" hreflang="x-default" href={enUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#0b0b0b" />
 
     <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
   </head>
   <body>
     <header class="site-header">
-      <a href={routes.home(lang)} class="brand">José Luis Alba</a>
-      <nav class="site-nav">
-        <a href={routes.blog(lang)} class={activeNav === 'blog' ? 'active' : ''}>{tr('nav.blog')}</a>
-        <a href={routes.about(lang)} class={activeNav === 'about' ? 'active' : ''}>{tr('nav.about')}</a>
-        <a href={routes.contact(lang)} class={activeNav === 'contact' ? 'active' : ''}>{tr('nav.contact')}</a>
-        <span class="sep">|</span>
-        <span class="lang-switch">
-          <a href={enUrl.pathname} class={lang === 'en' ? 'is-current' : ''}>EN</a>
-          <a href={esUrl.pathname} class={lang === 'es' ? 'is-current' : ''}>ES</a>
-        </span>
-      </nav>
+      <div class="site-header__inner">
+        <a href={routes.home(lang)} class="brand">José Luis Alba<span class="brand__dot">.</span></a>
+        <nav class="site-nav" aria-label="Main">
+          <a href={routes.projects(lang)} class={activeNav === 'projects' ? 'active' : ''} aria-current={activeNav === 'projects' ? 'page' : undefined}>{tr('nav.projects')}</a>
+          <a href={routes.blog(lang)} class={activeNav === 'blog' ? 'active' : ''} aria-current={activeNav === 'blog' ? 'page' : undefined}>{tr('nav.blog')}</a>
+          <a href={routes.about(lang)} class={activeNav === 'about' ? 'active' : ''} aria-current={activeNav === 'about' ? 'page' : undefined}>{tr('nav.about')}</a>
+          <a href={routes.contact(lang)} class={activeNav === 'contact' ? 'active' : ''} aria-current={activeNav === 'contact' ? 'page' : undefined}>{tr('nav.contact')}</a>
+        </nav>
+      </div>
     </header>
 
     <main>
@@ -114,96 +104,104 @@ const personSchema = {
     </main>
 
     <footer class="site-footer">
-      <span>© {year} · {tr('footer.built')}</span>
-      <span class="footer-links">
-        <a href="https://github.com/josealba507" target="_blank" rel="noopener">{tr('footer.github')}</a>
-        <a href="https://www.linkedin.com/in/joseluisalba/" target="_blank" rel="noopener">{tr('footer.linkedin')}</a>
-        <a href={routes.rss(lang)}>{tr('footer.rss')}</a>
-      </span>
+      <div class="site-footer__inner">
+        <p class="site-footer__cta">Hiring for analytics engineering? <a href={routes.contact(lang)}>Let's talk.</a></p>
+        <span class="footer-links">
+          <a href="https://github.com/josealba507" target="_blank" rel="noopener">{tr('footer.github')}</a>
+          <a href="https://www.linkedin.com/in/joseluisalba/" target="_blank" rel="noopener">{tr('footer.linkedin')}</a>
+          <a href={routes.rss(lang)}>{tr('footer.rss')}</a>
+        </span>
+      </div>
+      <p class="site-footer__copy">© {year} José Luis Alba</p>
     </footer>
   </body>
 </html>
 
 <style>
   .site-header {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .site-header__inner,
+  .site-footer__inner {
+    max-width: 1184px;
+    margin-inline: auto;
+    padding: 24px 32px;
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 22px 56px;
-    border-bottom: 1px solid var(--ink);
     flex-wrap: wrap;
     gap: 16px;
   }
 
   .brand {
     font-family: var(--display);
-    font-weight: 700;
-    font-size: 17px;
-    letter-spacing: -0.01em;
+    font-weight: 600;
+    font-size: 22px;
+  }
+
+  .brand__dot {
+    color: var(--orange);
   }
 
   .site-nav {
     display: flex;
     align-items: center;
-    gap: 36px;
-    font-family: var(--mono);
-    font-size: 13px;
+    flex-wrap: wrap;
+    gap: 28px;
+    font-size: 15px;
   }
 
   .site-nav a {
     color: var(--ink);
+    padding-block: 10px;
   }
 
   .site-nav a.active {
     color: var(--orange);
-    border-bottom: 2px solid var(--orange);
-    padding-bottom: 2px;
-  }
-
-  .sep {
-    color: var(--rule-strong);
-  }
-
-  .lang-switch {
-    display: flex;
-    gap: 8px;
-    font-size: 12px;
-  }
-
-  .lang-switch a {
-    color: var(--ink-40);
-  }
-
-  .lang-switch a.is-current {
-    color: var(--ink);
-    font-weight: 600;
   }
 
   .site-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 22px 56px;
-    border-top: 1px solid var(--ink);
-    font-family: var(--mono);
-    font-size: 12.5px;
-    color: var(--ink-55);
-    flex-wrap: wrap;
-    gap: 12px;
+    background: var(--orange);
+    color: var(--on-orange);
+    margin-top: 40px;
+  }
+
+  .site-footer__inner {
+    padding-block: 48px 16px;
+  }
+
+  .site-footer__cta {
+    font-family: var(--display);
+    font-size: clamp(1.5rem, 3vw, 1.875rem);
+    margin: 0;
+  }
+
+  .site-footer a {
+    color: var(--on-orange);
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 
   .footer-links {
     display: flex;
-    gap: 28px;
+    gap: 24px;
+    font-weight: 600;
   }
 
-  .footer-links a {
-    color: var(--ink-55);
+  .site-footer__copy {
+    max-width: 1184px;
+    margin: 0 auto;
+    padding: 0 32px 32px;
+    box-sizing: border-box;
+    font-size: 13px;
   }
 
   @media (max-width: 640px) {
-    .site-header,
-    .site-footer {
+    .site-header__inner,
+    .site-footer__inner,
+    .site-footer__copy {
       padding-inline: 20px;
     }
   }

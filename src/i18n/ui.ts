@@ -1,36 +1,20 @@
-export const languages = { en: 'English', es: 'Español' } as const;
+// The site is English-only since the Dec 2026 redesign. The old Spanish URLs
+// under /es/ redirect to their English pages in public/.htaccess.
+export const languages = { en: 'English' } as const;
 export type Lang = keyof typeof languages;
 export const defaultLang: Lang = 'en';
 
 export const ui = {
   en: {
-    'nav.blog': 'Blog',
+    'nav.projects': 'Projects',
+    'nav.blog': 'Writing',
     'nav.about': 'About',
     'nav.contact': 'Contact',
     'blog.latest': 'Latest writing',
     'blog.all': 'All posts →',
-    'blog.allTitle': 'Blog',
-    'post.alsoIn': 'Also in',
-    'post.alsoInLang': 'Español',
+    'blog.allTitle': 'Writing',
     'post.nextIn': 'Next in',
     'post.minRead': 'min read',
-    'footer.built': 'Built with Astro',
-    'footer.github': 'GitHub',
-    'footer.linkedin': 'LinkedIn',
-    'footer.rss': 'RSS',
-  },
-  es: {
-    'nav.blog': 'Blog',
-    'nav.about': 'Acerca de',
-    'nav.contact': 'Contacto',
-    'blog.latest': 'Últimos posts',
-    'blog.all': 'Ver todo →',
-    'blog.allTitle': 'Blog',
-    'post.alsoIn': 'También en',
-    'post.alsoInLang': 'English',
-    'post.nextIn': 'Siguiente en',
-    'post.minRead': 'min de lectura',
-    'footer.built': 'Hecho con Astro',
     'footer.github': 'GitHub',
     'footer.linkedin': 'LinkedIn',
     'footer.rss': 'RSS',
@@ -44,16 +28,16 @@ export function t(lang: Lang) {
 }
 
 export const routes = {
-  home: (lang: Lang) => (lang === 'es' ? '/es/' : '/'),
-  blog: (lang: Lang) => (lang === 'es' ? '/es/blog/' : '/blog/'),
-  about: (lang: Lang) => (lang === 'es' ? '/es/sobre-mi/' : '/about/'),
-  contact: (lang: Lang) => (lang === 'es' ? '/es/contacto/' : '/contact/'),
-  rss: (lang: Lang) => (lang === 'es' ? '/es/rss.xml' : '/rss.xml'),
+  home: (_lang: Lang) => '/',
+  projects: (_lang: Lang) => '/projects/',
+  blog: (_lang: Lang) => '/blog/',
+  about: (_lang: Lang) => '/about/',
+  contact: (_lang: Lang) => '/contact/',
+  rss: (_lang: Lang) => '/rss.xml',
 };
 
-// El slug de un post en la colección es "en/slug" o "es/slug" — 3 caracteres de
-// prefijo de idioma (distinto de `id`, que además trae la extensión ".md").
-export function postUrl(lang: Lang, entrySlug: string) {
-  const slug = entrySlug.slice(3);
-  return lang === 'es' ? `/es/blog/${slug}/` : `/blog/${slug}/`;
+// A post's collection slug is "en/slug": a 3-character language prefix
+// (unlike `id`, which also carries the ".md" extension).
+export function postUrl(_lang: Lang, entrySlug: string) {
+  return `/blog/${entrySlug.slice(3)}/`;
 }

@@ -1,1 +1,14 @@
 DirectoryIndex index.html index.php
+
+# The site is English-only since the Dec 2026 redesign. Every old Spanish URL
+# goes to its English counterpart, so links shared on LinkedIn keep working.
+RedirectMatch 301 ^/es/blog/el-criterio-no-se-migra/?$ /blog/the-reasoning-doesnt-migrate/
+RedirectMatch 301 ^/es/blog/el-hato-no-se-cuenta-caminando/?$ /blog/herd-settles-before-counting/
+RedirectMatch 301 ^/es/blog/la-copia-no-opina/?$ /blog/a-copy-has-no-opinions/
+RedirectMatch 301 ^/es/blog/la-tasa-es-parte-del-hecho/?$ /blog/rate-belongs-to-the-fact/
+RedirectMatch 301 ^/es/blog/saldo-promedio-se-captura/?$ /blog/average-balance-is-captured/
+RedirectMatch 301 ^/es/blog/?$ /blog/
+RedirectMatch 301 ^/es/sobre-mi/?$ /about/
+RedirectMatch 301 ^/es/contacto/?$ /contact/
+RedirectMatch 301 ^/es/rss\.xml$ /rss.xml
+RedirectMatch 301 ^/es(/.*)?$ /

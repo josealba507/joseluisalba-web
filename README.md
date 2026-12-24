@@ -1,35 +1,20 @@
 # joseluisalba.com
 
-Sitio estático bilingüe en Astro. Compila en GitHub Actions y sube HTML a Hostinger por FTP,
+Sitio estático en Astro, solo en inglés desde dic 2026. Compila en GitHub Actions y sube HTML a Hostinger por FTP,
 así que el plan de Hostinger da igual: el servidor solo sirve archivos.
 
 ```
 push a main → Actions compila → sube dist/ por FTP a public_html
 ```
 
-## Idiomas
+## Idioma
 
-**Inglés en la raíz. Español en `/es/`.** El lector #1 del sitio es un empleador remoto,
-así que el inglés no es el idioma secundario: es el principal. El español existe para el
-tráfico que llega desde LinkedIn, donde tu audiencia es LATAM.
-
-| | Inglés | Español |
-|---|---|---|
-| Portada | `/` | `/es/` |
-| Archivo | `/blog/` | `/es/blog/` |
-| Post | `/blog/<slug>/` | `/es/blog/<slug>/` |
-| Acerca de | `/about/` | `/es/sobre-mi/` |
-| Contacto | `/contact/` | `/es/contacto/` |
-| RSS | `/rss.xml` | `/es/rss.xml` |
-
-El `hreflang` y el selector de idioma se generan solos. Los 8 posts viejos de WordPress
-se descartan: hay `Redirect 301` de cada uno hacia la portada en `public/.htaccess`.
+Solo inglés. Las URLs viejas de `/es/` redirigen con 301 a su par en inglés
+(`public/.htaccess`).
 
 ## Escribir un post
 
-Los posts viven en `src/content/blog/en/` y `src/content/blog/es/`. El nombre del archivo
-es el slug — y **puede ser distinto en cada idioma**, eso es correcto (`sql-server-cost.md`
-vs `costo-sql-server.md`).
+Los posts viven en `src/content/blog/en/`. El nombre del archivo es el slug.
 
 ```yaml
 ---
@@ -37,7 +22,6 @@ title: "Título"
 description: "Una línea. Sale en Google y en el índice."
 pubDate: 2026-07-19
 eyebrow: "Case"              # Case | Decision | Governance | Note
-translationKey: "app-to-bigquery"   # mismo valor en ambos idiomas
 draft: false
 ---
 ```
@@ -47,15 +31,6 @@ draft: false
 permitido y el enlace apunta a la portada del otro idioma.
 
 `eyebrow` es la etiqueta mono sobre el título. Es el **tipo** de pieza, no el tema.
-
-### El flujo bilingüe realista
-
-Escribe primero en español — es tu idioma, sale al doble de velocidad. Después haces la
-versión en inglés. **No la traduzcas literal**: un post traducido se nota y trabaja en
-contra justo con el lector que te importa. Reescríbelo, que suene escrito en inglés.
-
-Ese es el costo real del bilingüe: cada post es 1.5x, no 1x. Si una semana no te da,
-publica solo en inglés — el lector #1 lo lee ahí.
 
 ## Correr en local
 
@@ -80,30 +55,24 @@ chroot, así que `FTP_REMOTE_DIR` es `/`, no `/public_html/`) y cómo se diagnos
 
 ```
 src/
-  content/blog/en/*.md    Posts en inglés
-  content/blog/es/*.md    Posts en español
-  i18n/ui.ts              Strings, rutas y helpers de idioma
-  pages/                  Inglés (raíz) + es/ (español)
+  content/blog/en/*.md    Posts
+  i18n/ui.ts              Strings y rutas
+  pages/                  Home, projects/, blog/, about, contact, rss
   layouts/                Base + Post
-  styles/global.css       Tokens: negro, blanco, #FF6600
-public/.htaccess          301s de los posts viejos + caché
+  styles/global.css       Tokens: fondo negro, texto claro, #FF6600
+public/.htaccess          301s de /es/ hacia las páginas en inglés
 ```
 
 ## Diseño
 
-Negro, blanco, naranja `#FF6600`. El naranja **no decora**: marca estructura (la regla del
-eyebrow, el subrayado activo, el sustantivo del argumento en la portada). Si un naranja no
-señala nada, se quita.
-
-Tipografía: Space Grotesk (display), Inter (texto), JetBrains Mono (metadatos). La etiqueta
-mono sobre cada título es la firma del sitio: cada pieza se anuncia por su tipo antes que
-por su nombre.
-
-El índice es una tabla, no tarjetas. Fecha y tipo son datos.
+Rediseño de dic 2026: estructura editorial sobre fondo negro `#0b0b0b`, texto claro y
+naranja `#FF6600`. El naranja va como texto solo sobre negro, o como fondo con texto negro,
+para pasar contraste. Tipografía: Newsreader (títulos y artículos), Inter (interfaz),
+IBM Plex Mono (metadatos y código). Detalle en CLAUDE.md, sección Diseño.
 
 ## Pendientes
 
-- [ ] Endpoint real del formulario en `contact.astro` y `es/contacto.astro` (hoy es un
+- [ ] Endpoint real del formulario en `contact.astro` (hoy es un
       `mailto:` simple)
 - [ ] Post 1: reemplazar el post de ejemplo (`draft: true`) por el primero real
 - [ ] `public/.htaccess`: agregar los 301 de los 8 posts viejos de WordPress

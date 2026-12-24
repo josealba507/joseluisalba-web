@@ -134,23 +134,24 @@ lugar para las dos versiones de idioma, nada duplicado por página.
   `translationKey` para posts, no solo entre home pages) — no fue
   necesario tocarlo, solo verificarlo.
 
-## Idiomas — inglés es el idioma principal, no el secundario
-El lector #1 es un empleador remoto: **inglés en la raíz**, español en `/es/`
-(existe para tráfico de LinkedIn, audiencia LATAM).
+## Idioma — solo inglés (desde el rediseño de dic 2026)
+Decisión del usuario (2026-12-24): el sitio es solo en inglés, sin versión
+multi-idioma, para enfocarlo en empleadores remotos de EE.UU. Las páginas y
+posts en español se borraron del repo (siguen en el historial de git) y
+`public/.htaccess` redirige con 301 cada URL vieja de `/es/` a su par en
+inglés, así no se rompen enlaces compartidos en LinkedIn. El deploy (`lftp
+mirror` sin `--delete`) no borra los archivos viejos de `/es/` del servidor;
+las redirecciones de `.htaccess` los cubren igual.
 
-| | Inglés | Español |
-|---|---|---|
-| Portada | `/` | `/es/` |
-| Archivo | `/blog/` | `/es/blog/` |
-| Post | `/blog/<slug>/` | `/es/blog/<slug>/` |
-| Acerca de | `/about/` | `/es/sobre-mi/` |
-| Contacto | `/contact/` | `/es/contacto/` |
-| RSS | `/rss.xml` | `/es/rss.xml` |
-
-`hreflang` y el selector de idioma se generan solos a partir del
-`translationKey` del frontmatter (ver abajo). Los 8 posts viejos de WordPress
-se descartan con `Redirect 301` de cada uno hacia la portada, en
-`public/.htaccess`.
+| Página | URL |
+|---|---|
+| Portada | `/` |
+| Proyectos | `/projects/` |
+| Case study de RanchOS-DW | `/projects/ranchos-dw/` |
+| Writing (blog) | `/blog/` y `/blog/<slug>/` |
+| Acerca de | `/about/` |
+| Contacto | `/contact/` |
+| RSS | `/rss.xml` |
 
 ## Escribir un post
 Los posts viven en `src/content/blog/en/` y `src/content/blog/es/`. El
@@ -168,25 +169,26 @@ draft: false
 ---
 ```
 
-- `translationKey` une las dos versiones del mismo post: genera el
-  `hreflang` y el enlace "Read in English / Leer en español". Si un post
-  existe en un solo idioma, se omite el campo — está permitido, y el enlace
-  cruzado cae a la portada del otro idioma.
+- `translationKey` ya no se usa (el sitio es solo en inglés); los posts
+  viejos lo conservan sin efecto.
 - `eyebrow` es la etiqueta mono sobre el título — es el **tipo** de pieza
   (Case/Decision/Governance/Note), no el tema del post.
 
-### Flujo bilingüe realista
-Escribir primero en español (idioma nativo del usuario, sale más rápido).
-Después la versión en inglés — **nunca traducción literal**: un post
-traducido se nota y trabaja en contra justo con el lector que importa acá.
-Reescribir para que suene escrito en inglés desde el inicio, no traducido.
-Costo real: cada post es ~1.5x el esfuerzo de uno solo. Si no alcanza el
-tiempo, publicar solo en inglés (el lector #1 lee ahí) y dejar el español
-para después — nunca al revés.
-
 ## Diseño
-Fuente de verdad: el proyecto de Claude Design referenciado arriba en
-"Estado actual". Tokens ya portados a `src/styles/global.css`:
+**Rediseño de dic 2026 (fuente de verdad actual):** canvas de Claude Design
+"joseluisalba.com redesign directions", página "Prototype": estructura
+editorial (dirección A), paleta oscura (dirección B) y bloque de habilidades
+"Shown in a public repo / Professional experience" (dirección C), elegido
+por el usuario el 2026-12-24. Tokens en `src/styles/global.css`: fondo
+`#0b0b0b` (`--paper`), texto `#f2f2f2` (`--ink`), grises `--ink-70/55/40`,
+superficies `--surface`/`--surface-2`, naranja `#FF6600`. Regla de contraste:
+el naranja va como texto solo sobre negro, o como fondo con texto negro
+(`--on-orange`). Tipografía: Newsreader (`--display`, títulos y cuerpo de
+artículos), Inter (`--sans`, interfaz y texto general), IBM Plex Mono
+(`--mono`, metadatos de posts y código).
+
+Lo que sigue describe el diseño anterior (julio 2026), conservado como
+historia:
 - **Paleta:** tinta `#111110` (`--ink`), papel `#FCFBF9` (`--paper`, fondo
   real del sitio), naranja `#FF6600` (`--orange`), más una escala de grises
   cálidos para texto secundario (`--ink-70/55/40`) y hairlines (`--rule`,

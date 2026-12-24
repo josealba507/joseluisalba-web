@@ -1,0 +1,136 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+
+<Base
+  title="Projects · José Luis Alba"
+  description="Data engineering projects with public code: a production dbt + BigQuery warehouse and an AI agent over governed metrics."
+  activeNav="projects"
+>
+  <section class="wrap head">
+    <p class="label">Projects</p>
+    <h1>Work you can open, run and question.</h1>
+    <p class="dek">
+      Each project is listed once its code is public. Banking work stays with the employer and never appears here.
+    </p>
+  </section>
+
+  <section class="wrap list">
+    <a href="/projects/ranchos-dw/" class="card card--featured">
+      <p class="label">In production · dbt · BigQuery · GCP</p>
+      <h2>RanchOS-DW</h2>
+      <p>
+        The analytics warehouse behind a livestock ERP in daily use. 59 models, 417 tests, a nightly run of 13 minutes.
+      </p>
+      <span class="text-link">Read the case study</span>
+    </a>
+
+    <div class="card agent">
+      <div class="agent__text">
+        <p class="label">Code public · Python · MCP</p>
+        <h2>An AI agent over governed metrics</h2>
+        <p>
+          An MCP server that lets an AI assistant answer farm questions through six closed tools over the reporting
+          layer. None of them accepts SQL, so the agent can't invent a definition or reach raw data.
+        </p>
+        <a href="https://github.com/josealba507/ranchos-dw/tree/main/mcp" class="text-link" target="_blank" rel="noopener">See the code</a>
+      </div>
+      <ul class="agent__tools" aria-label="The six tools">
+        <li>Milk deliveries</li>
+        <li>Reproductive status</li>
+        <li>Cows due for a check</li>
+        <li>Pregnancy transitions</li>
+        <li>Monthly finances</li>
+        <li>Supply stock</li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .head {
+    padding-block: clamp(3.5rem, 8vw, 5rem) 3rem;
+  }
+
+  h1 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    line-height: 1.08;
+    max-width: 20ch;
+    margin: 16px 0 0;
+  }
+
+  .dek {
+    max-width: 40em;
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--ink-70);
+    margin: 24px 0 0;
+  }
+
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-bottom: 4.5rem;
+  }
+
+  .card {
+    display: block;
+    padding: 36px;
+    border: 1px solid var(--rule-strong);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+
+  .card--featured {
+    border-color: var(--orange);
+  }
+
+  .card--featured:hover {
+    color: var(--ink);
+  }
+
+  .card h2 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 36px;
+    margin: 14px 0;
+  }
+
+  .card p:not(.label) {
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink-70);
+    margin: 0 0 16px;
+    max-width: 44em;
+  }
+
+  .agent {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+  }
+
+  .agent__text {
+    flex: 2 1 420px;
+  }
+
+  .agent__tools {
+    flex: 1 1 240px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+  }
+
+  .agent__tools li {
+    padding: 10px 14px;
+    background: var(--surface-2);
+    border-radius: 4px;
+  }
+</style>

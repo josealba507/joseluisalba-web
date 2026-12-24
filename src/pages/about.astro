@@ -3,10 +3,8 @@ import Base from '../layouts/Base.astro';
 ---
 
 <Base
-  lang="en"
-  altUrl="/es/sobre-mi/"
   title="About · José Luis Alba"
-  description="Senior data engineer and analytics engineer based in Panama City — dbt, BigQuery, and data governance — open to full-time remote roles, full overlap with US Eastern hours."
+  description="Analytics engineer and senior data engineer based in Panama City — dbt, BigQuery, and data governance — open to full-time remote roles, full overlap with US Eastern hours."
   activeNav="about"
 >
   <section class="wrap page">
@@ -45,7 +43,7 @@ import Base from '../layouts/Base.astro';
 
     <div class="prose">
       <p>
-        A full-time remote role as a senior data engineer. I'm based in Panama City — UTC-5, so I
+        A full-time remote role as an analytics engineer or senior data engineer. I'm based in Panama City — UTC-5, so I
         fully overlap with US Eastern hours, and there's no visa or relocation to sort out. If
         you're hiring, <a href="/contact/">let's talk</a> or find me on
         <a href="https://www.linkedin.com/in/joseluisalba/" target="_blank" rel="noopener">LinkedIn</a>.
@@ -73,13 +71,13 @@ import Base from '../layouts/Base.astro';
     flex-shrink: 0;
     object-fit: cover;
     object-position: center 20%;
-    border: 1px solid var(--ink);
+    border: 1px solid var(--rule-strong);
     filter: grayscale(1);
   }
 
   h1 {
     font-family: var(--display);
-    font-weight: 700;
+    font-weight: 400;
     font-size: clamp(2rem, 4vw, 3rem);
     letter-spacing: -0.02em;
     margin: 0;
@@ -87,14 +85,15 @@ import Base from '../layouts/Base.astro';
 
   h2 {
     font-family: var(--display);
-    font-weight: 600;
-    font-size: 1.6875rem;
+    font-weight: 400;
+    font-size: 1.875rem;
     letter-spacing: -0.015em;
     margin: 0 0 20px;
   }
 
   .prose {
-    font-size: 1.125rem;
+    font-family: var(--serif);
+    font-size: 1.1875rem;
     line-height: 1.65;
     color: var(--ink-80);
   }
@@ -115,6 +114,7 @@ import Base from '../layouts/Base.astro';
 
   .prose a {
     text-decoration: underline;
+    text-decoration-color: var(--orange);
     text-underline-offset: 3px;
   }
 </style>

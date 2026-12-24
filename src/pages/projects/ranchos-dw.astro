@@ -1,0 +1,287 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const repo = 'https://github.com/josealba507/ranchos-dw';
+---
+
+<Base
+  title="RanchOS-DW case study · José Luis Alba"
+  description="Case study: a five-layer dbt + BigQuery warehouse behind a livestock ERP, with 59 models, 417 data tests, a governed metrics layer and a 13-minute nightly run."
+  activeNav="projects"
+>
+  <article class="case">
+    <p class="label">Case study · dbt · BigQuery · GCP</p>
+    <h1>RanchOS-DW: a warehouse a dairy farm runs on</h1>
+    <p class="dek">
+      The analytics warehouse behind a livestock ERP that ranch staff use every day. Built solo, in production since
+      July 2026, and published as a case study.
+    </p>
+    <p class="links">
+      <a href={repo} class="text-link" target="_blank" rel="noopener">Repository</a>
+      <a href="https://josealba507.github.io/ranchos-dw/" class="text-link" target="_blank" rel="noopener">Data catalog and lineage</a>
+    </p>
+
+    <div class="stats case__stats">
+      <div><div class="stat__value">59</div><div class="stat__label">dbt models</div></div>
+      <div><div class="stat__value">417</div><div class="stat__label">data tests</div></div>
+      <div><div class="stat__value">5</div><div class="stat__label">business domains</div></div>
+      <div><div class="stat__value">13 min</div><div class="stat__label">nightly run, from 34</div></div>
+    </div>
+
+    <h2>The questions it answers</h2>
+    <ul class="bullets">
+      <li>Which cows are producing below the herd average, and is that a trend or noise?</li>
+      <li>Which pregnancies are overdue, and by how long?</li>
+      <li>Which treated animals are still inside their milk withdrawal period?</li>
+      <li>Is delivered milk holding its quality, and how does that track against the price per liter?</li>
+      <li>Where is the money going by category, and how does it shift between dry and rainy seasons?</li>
+    </ul>
+
+    <h2>Architecture</h2>
+    <p>
+      One BigQuery dataset per layer, on purpose. BigQuery grants access per dataset, so a dashboard or an agent can
+      read the reporting layer without ever seeing raw data.
+    </p>
+    <ol class="layers">
+      <li><span>L0</span><strong>Raw</strong><em>Replica of 26 operational tables</em></li>
+      <li><span>L1</span><strong>Staging</strong><em>Views, one per source table</em></li>
+      <li><span>L2</span><strong>History</strong><em>3 SCD2 snapshots and business-rule joins</em></li>
+      <li><span>L3</span><strong>Marts</strong><em>Star schema across 5 domains</em></li>
+      <li class="layers__top"><span>L4</span><strong>Reporting</strong><em>The only layer BI and agents can touch</em></li>
+    </ol>
+
+    <h2>Pipeline</h2>
+    <ol class="pipeline">
+      <li><small>Source</small>Firestore ERP</li>
+      <li><small>Load</small>BigQuery Data Transfer</li>
+      <li><small>Orchestrate</small>Cloud Workflows</li>
+      <li><small>Transform</small>dbt on Cloud Run</li>
+      <li class="pipeline__end"><small>Serve</small>Reporting layer</li>
+    </ol>
+    <p>
+      Runs nightly at 10 p.m. The workflow waits for the sync to finish before dbt starts, merges to main redeploy
+      through Cloud Build, and any failure sends an email alert.
+    </p>
+
+    <h2>Three decisions</h2>
+    <h3>Agree on what "pregnant" means before writing SQL</h3>
+    <p>
+      A naive count included 14 cows that had already calved. The metrics layer orders reproductive states explicitly
+      and separates a cow that calved from one that lost the pregnancy.
+    </p>
+    <h3>Give the AI agent tools, not SQL</h3>
+    <p>
+      Six closed tools over the reporting layer. Less flexible, but no invented columns and no second definition of a
+      metric.
+    </p>
+    <h3>Blocking tests and warning tests</h3>
+    <p>
+      353 tests stop the build; 64 anomaly checks only warn. Together they cover the six DAMA-DMBOK quality dimensions.
+    </p>
+
+    <h2>What broke</h2>
+    <blockquote>An alert I built fired for real, and the first command in my own runbook didn't work.</blockquote>
+    <p>
+      Three root causes, including tests verified only in dev that had been failing in prod. After the fix the nightly
+      job went from about 34 minutes to 13, and rows written per run dropped 17 times.
+      <a href={`${repo}/blob/main/docs/incidente_dbt_scratch_prod_y_timeout.md`} class="text-link" target="_blank" rel="noopener">Read the incident write-up</a>
+      (in Spanish, with an English summary at the top).
+    </p>
+
+    <h2>Who it serves</h2>
+    <p>
+      The reporting layer is built for three consumers: a weekly finance report sent by email, the AI agent over MCP,
+      and the farm's dashboard, which is in progress.
+    </p>
+
+    <p class="stack">
+      Stack: dbt-core, BigQuery, Data Transfer Service, Cloud Workflows, Cloud Run Jobs, Cloud Build, Cloud Monitoring,
+      Elementary, GitHub Actions, Python.
+    </p>
+
+    <div class="case__end">
+      <a href="/projects/" class="text-link">All projects</a>
+      <a href="/contact/" class="btn btn--primary">Ask me for the walkthrough</a>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .case {
+    max-width: 760px;
+    margin-inline: auto;
+    padding: clamp(3.5rem, 8vw, 4.5rem) 32px 4.5rem;
+    box-sizing: border-box;
+  }
+
+  h1 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    line-height: 1.08;
+    margin: 16px 0 0;
+    text-wrap: balance;
+  }
+
+  .dek {
+    font-size: 20px;
+    color: var(--ink-70);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 15px;
+  }
+
+  .case__stats {
+    margin: 48px 0;
+    padding-block: 28px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  h2 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 34px;
+    margin: 56px 0 16px;
+  }
+
+  h3 {
+    font-size: 19px;
+    font-weight: 600;
+    margin: 28px 0 8px;
+  }
+
+  p,
+  .bullets {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--ink-70);
+    margin: 0 0 16px;
+  }
+
+  .dek,
+  .links {
+    margin-top: 28px;
+  }
+
+  .bullets {
+    padding-left: 20px;
+  }
+
+  .layers,
+  .pipeline {
+    list-style: none;
+    padding: 0;
+    margin: 24px 0;
+  }
+
+  .layers {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .layers li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    align-items: baseline;
+    padding: 14px 18px;
+    border: 1px solid var(--rule-strong);
+    border-radius: 6px;
+  }
+
+  .layers span {
+    flex: 0 0 40px;
+    font-weight: 600;
+  }
+
+  .layers strong {
+    flex: 0 0 140px;
+    font-weight: 500;
+  }
+
+  .layers em {
+    font-style: normal;
+    font-size: 15px;
+    color: var(--ink-70);
+  }
+
+  .layers .layers__top {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: var(--on-orange);
+  }
+
+  .layers .layers__top em,
+  .layers .layers__top strong {
+    color: var(--on-orange);
+    font-weight: 600;
+  }
+
+  .pipeline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 14px;
+  }
+
+  .pipeline li {
+    flex: 1 1 120px;
+    padding: 14px;
+    border: 1px solid var(--rule-strong);
+    border-radius: 6px;
+  }
+
+  .pipeline small {
+    display: block;
+    font-size: 12px;
+    color: var(--ink-55);
+    margin-bottom: 4px;
+  }
+
+  .pipeline .pipeline__end {
+    border-color: var(--orange);
+  }
+
+  .pipeline .pipeline__end small {
+    color: var(--orange);
+  }
+
+  blockquote {
+    margin: 0 0 20px;
+    padding: 24px 28px;
+    background: var(--surface);
+    border-radius: 6px;
+    font-family: var(--display);
+    font-size: 24px;
+    line-height: 1.4;
+  }
+
+  .stack {
+    margin-top: 40px;
+    font-size: 14px;
+    color: var(--ink-55);
+  }
+
+  .case__end {
+    margin-top: 48px;
+    padding-top: 28px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  @media (max-width: 640px) {
+    .case {
+      padding-inline: 20px;
+    }
+  }
+</style>

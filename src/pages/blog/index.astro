@@ -12,14 +12,14 @@ const posts = (await getCollection('blog', ({ id, data }) => id.startsWith('en/'
 ---
 
 <Base
-  lang="en"
-  altUrl="/es/blog/"
   title={`${tr('blog.allTitle')} · José Luis Alba`}
-  description="All posts: cases, decisions, governance notes and short notes on building data systems."
+  description="Short posts on decisions made in real data warehouses: what I picked, what I gave up, and what broke first."
   activeNav="blog"
 >
   <section class="wrap head">
-    <h1>{tr('blog.allTitle')}</h1>
+    <p class="label">{tr('blog.allTitle')}</p>
+    <h1>Decisions, and the reasoning behind them.</h1>
+    <p class="dek">Short posts on choices I made in real warehouses: what I picked, what I gave up, and what broke first.</p>
   </section>
   <section class="wrap">
     <PostIndex posts={posts} lang="en" />
@@ -28,14 +28,23 @@ const posts = (await getCollection('blog', ({ id, data }) => id.startsWith('en/'
 
 <style>
   .head {
-    padding-block: 4rem 1rem;
+    padding-block: clamp(3.5rem, 8vw, 5rem) 2rem;
   }
 
   h1 {
     font-family: var(--display);
-    font-weight: 700;
-    font-size: clamp(2rem, 4vw, 3rem);
-    letter-spacing: -0.02em;
-    margin: 0;
+    font-weight: 400;
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    line-height: 1.08;
+    max-width: 20ch;
+    margin: 16px 0 0;
+  }
+
+  .dek {
+    max-width: 40em;
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--ink-70);
+    margin: 24px 0 0;
   }
 </style>

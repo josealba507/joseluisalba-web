@@ -7,17 +7,15 @@ import { readingTime } from '../utils';
 interface Props {
   entry: CollectionEntry<'blog'>;
   lang: Lang;
-  altUrl: string;
   number: number;
-  translatedPostUrl?: string | null;
   nextPost?: { title: string; url: string } | null;
 }
 
-const { entry, lang, altUrl, number, translatedPostUrl, nextPost } = Astro.props;
+const { entry, lang, number, nextPost } = Astro.props;
 const { Content } = await entry.render();
 const tr = t(lang);
 
-const dateFormatter = new Intl.DateTimeFormat(lang === 'es' ? 'es' : 'en', {
+const dateFormatter = new Intl.DateTimeFormat('en', {
   year: 'numeric',
   month: 'short',
   day: 'numeric',
@@ -27,7 +25,7 @@ const eyebrowLabel = entry.data.eyebrow.toUpperCase();
 const numberLabel = String(number).padStart(2, '0');
 ---
 
-<Base lang={lang} altUrl={altUrl} title={`${entry.data.title} · José Luis Alba`} description={entry.data.description} activeNav="blog">
+<Base lang={lang} title={`${entry.data.title} · José Luis Alba`} description={entry.data.description} activeNav="blog">
   <article>
     <header class="article-header wrap-narrow">
       <p class="eyebrow">{eyebrowLabel} · №{numberLabel}</p>
@@ -36,14 +34,6 @@ const numberLabel = String(number).padStart(2, '0');
       <div class="meta">
         <span>{dateFormatter.format(entry.data.pubDate)}</span>
         <span>{readingTime(entry.body)} {tr('post.minRead')}</span>
-        {
-          translatedPostUrl && (
-            <span>
-              {tr('post.alsoIn')}{' '}
-              <a href={translatedPostUrl}>{tr('post.alsoInLang')}</a>
-            </span>
-          )
-        }
       </div>
     </header>
 
@@ -97,7 +87,7 @@ const numberLabel = String(number).padStart(2, '0');
 
   .article-header h1 {
     font-family: var(--display);
-    font-weight: 700;
+    font-weight: 400;
     font-size: clamp(1.75rem, 4.5vw, 2.75rem);
     line-height: 1.08;
     letter-spacing: -0.02em;
@@ -121,7 +111,7 @@ const numberLabel = String(number).padStart(2, '0');
     font-size: 12.5px;
     color: var(--ink-40);
     padding-bottom: 28px;
-    border-bottom: 1px solid var(--ink);
+    border-bottom: 1px solid var(--rule-strong);
   }
 
   .meta a {
@@ -132,7 +122,8 @@ const numberLabel = String(number).padStart(2, '0');
 
   .prose {
     padding: 44px 56px 48px;
-    font-size: 1.15625rem;
+    font-family: var(--serif);
+    font-size: 1.1875rem;
     line-height: 1.7;
     color: var(--ink-80);
   }
@@ -165,6 +156,7 @@ const numberLabel = String(number).padStart(2, '0');
 
   .prose :global(a) {
     text-decoration: underline;
+    text-decoration-color: var(--orange);
     text-underline-offset: 3px;
   }
 
@@ -216,7 +208,7 @@ const numberLabel = String(number).padStart(2, '0');
   }
 
   .next-in {
-    border-top: 1px solid var(--ink);
+    border-top: 1px solid var(--rule-strong);
   }
 
   .next-in__label {

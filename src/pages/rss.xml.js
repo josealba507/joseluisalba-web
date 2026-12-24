@@ -6,7 +6,7 @@ export async function GET(context) {
     .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
   return rss({
-    title: 'José Luis Alba · Senior Data Engineer',
+    title: 'José Luis Alba · Analytics Engineer',
     description: 'Real decisions building pipelines, models and data governance.',
     site: context.site,
     items: posts.map((post) => ({

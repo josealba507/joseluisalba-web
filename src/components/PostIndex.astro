@@ -12,7 +12,7 @@ interface Props {
 const { posts, lang } = Astro.props;
 const tr = t(lang);
 
-const dateFormatter = new Intl.DateTimeFormat(lang === 'es' ? 'es' : 'en', {
+const dateFormatter = new Intl.DateTimeFormat('en', {
   year: 'numeric',
   month: 'short',
   day: 'numeric',
@@ -64,7 +64,7 @@ const dateFormatter = new Intl.DateTimeFormat(lang === 'es' ? 'es' : 'en', {
 
   .post-row h3 {
     font-family: var(--display);
-    font-weight: 600;
+    font-weight: 400;
     font-size: 26px;
     letter-spacing: -0.015em;
     line-height: 1.2;
