@@ -9,6 +9,7 @@ export const ui = {
     'nav.projects': 'Projects',
     'nav.blog': 'Writing',
     'nav.about': 'About',
+    'nav.resume': 'Resume',
     'nav.contact': 'Contact',
     'blog.latest': 'Latest writing',
     'blog.all': 'All posts →',
@@ -32,6 +33,7 @@ export const routes = {
   projects: (_lang: Lang) => '/projects/',
   blog: (_lang: Lang) => '/blog/',
   about: (_lang: Lang) => '/about/',
+  resume: (_lang: Lang) => '/resume/Jose-Luis-Alba-Resume.pdf',
   contact: (_lang: Lang) => '/contact/',
   rss: (_lang: Lang) => '/rss.xml',
 };
