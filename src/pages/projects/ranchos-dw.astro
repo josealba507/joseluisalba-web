@@ -123,6 +123,14 @@ const repo = 'https://github.com/josealba507/ranchos-dw';
     text-wrap: balance;
   }
 
+  /* Keeps the eyebrow orange: the generic p rule below would otherwise grey it. */
+  .label {
+    color: var(--orange);
+    font-size: 14px;
+    line-height: normal;
+    margin: 0;
+  }
+
   .dek {
     font-size: 20px;
     color: var(--ink-70);
@@ -155,7 +163,7 @@ const repo = 'https://github.com/josealba507/ranchos-dw';
     margin: 28px 0 8px;
   }
 
-  p:not(.label),
+  p,
   .bullets {
     font-size: 17px;
     line-height: 1.7;
