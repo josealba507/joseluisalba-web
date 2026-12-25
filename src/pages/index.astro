@@ -28,7 +28,7 @@ const posts = (await getCollection('blog', ({ id, data }) => id.startsWith('en/'
     </div>
   </section>
 
-  <section class="wrap avail">
+  <section class="wrap avail rule-top">
     <span class="avail__dot" aria-hidden="true"></span>
     <p>
       Open to remote roles with US teams. Full overlap with US Eastern hours, no visa or relocation needed,
@@ -151,7 +151,6 @@ const posts = (await getCollection('blog', ({ id, data }) => id.startsWith('en/'
     gap: 20px;
     align-items: center;
     padding-block: 32px;
-    border-top: 1px solid var(--rule);
   }
 
   .avail p {

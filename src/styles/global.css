@@ -57,15 +57,16 @@ img {
 }
 
 .wrap {
+  --gutter: 32px;
   max-width: 1184px;
   margin-inline: auto;
-  padding-inline: 32px;
+  padding-inline: var(--gutter);
   box-sizing: border-box;
 }
 
 @media (max-width: 640px) {
   .wrap {
-    padding-inline: 20px;
+    --gutter: 20px;
   }
 }
 
@@ -80,9 +81,16 @@ img {
   margin: 0;
 }
 
+/* The divider spans the text column only, not the side padding of .wrap. */
+.rule-top {
+  background: linear-gradient(var(--rule), var(--rule)) center top / calc(100% - 2 * var(--gutter, 0px)) 1px
+    no-repeat;
+}
+
 .section {
   padding-block: clamp(3rem, 7vw, 4.5rem);
-  border-top: 1px solid var(--rule);
+  background: linear-gradient(var(--rule), var(--rule)) center top / calc(100% - 2 * var(--gutter, 0px)) 1px
+    no-repeat;
 }
 
 .section-title {
